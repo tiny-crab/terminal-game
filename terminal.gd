@@ -5,7 +5,7 @@ enum Mode { OUTPUT, COMMAND, KEY, SOURCE, CENTAURI, FINISHED }
 const Home = preload("res://home_screen.gd")
 const Remote = preload("res://centauri.gd")
 const FILES: Array[String] = ["collec.byt", "systems.prt", "cmds", "whoami"]
-const KEY_TIERS: Array[int] = [0, 1, 0, 2, 0, 3, 1, 0, 4, 2, 0, 1, 5, 3, 0]
+const KEY_TIERS: Array[int] = [0, 1, 0, 1, 0, 2, 1, 0, 3, 1, 0, 1, 3, 2, 0]
 const MAX_INPUT: int = 48
 const FILE_WIDTH: int = 49
 const BYTES_PER_LINE: int = 30
@@ -81,8 +81,9 @@ func _prompt_colors(line: String) -> PackedColorArray:
     var colors: PackedColorArray = Home.tinted(line, _home.paper)
     colors[0] = _home.accent
     if _mode == Mode.KEY:
+        var remaining: Dictionary[String, int] = _inventory.duplicate()
         for index in range(2, line.length()):
-            var tier: int = _glyph_tier(line[index])
+            var tier: int = _take_key_byte(line[index], remaining)
             colors[index] = _centauri.tier_color(tier) if tier >= 0 else Color.WHITE
     return colors
 
@@ -235,14 +236,13 @@ func _construct_key(source: String) -> void:
     var remaining: Dictionary[String, int] = _inventory.duplicate()
     var colors_match: bool = _candidate.length() == KEY_TIERS.size()
     for index in _candidate.length():
-        var glyph: String = _candidate[index]
-        if remaining.get(glyph, 0) == 0:
+        var tier: int = _take_key_byte(_candidate[index], remaining)
+        if tier < 0:
             await _error("Error - byt file does not contain characters needed to construct key.")
             _home.push("")
             _start_prompt()
             return
-        remaining[glyph] -= 1
-        if index < KEY_TIERS.size() and _glyph_tier(glyph) != KEY_TIERS[index]:
+        if index < KEY_TIERS.size() and tier != KEY_TIERS[index]:
             colors_match = false
 
     if not colors_match:
@@ -280,6 +280,14 @@ func _recover_byte(glyph: String, _tier: int) -> void:
     if _recovered.size() == 4:
         _has_peek = true
         _centauri.show_key_drop()
+
+
+func _take_key_byte(glyph: String, remaining: Dictionary[String, int]) -> int:
+    var copies: int = remaining.get(glyph, 0)
+    if copies == 0:
+        return -1
+    remaining[glyph] = copies - 1
+    return _glyph_tier(glyph)
 
 
 func _glyph_tier(glyph: String) -> int:

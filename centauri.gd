@@ -3,13 +3,15 @@ extends Node2D
 signal byte_recovered(glyph: String, tier: int)
 signal disconnected
 
+enum Tier { RED, YELLOW, GREEN, BLUE }
+
 const Bell = preload("res://terminal_bell.gd")
 const FONT: Font = preload("res://assets/centauri.ttf")
 const PALETTE: Texture2D = preload("res://assets/centauri_palette.png")
-const HARDNESS: Array[int] = [3, 5, 10, 15, 25, 50]
-const BANDS: Array[float] = [0.50, 0.74, 0.86, 0.94, 0.985, 1.0]
-const BANKS: Array[String] = ["aehnrs01", "bdfgpt24", "cikmu37", "jloqw58", "vxyz69", "BDFHKN"]
-const SWATCHES: Array[int] = [5, 4, 3, 1, 26, 28]
+const HARDNESS: Array[int] = [3, 5, 15, 25]
+const BANDS: Array[float] = [0.50, 0.86, 0.94, 1.0]
+const BANKS: Array[String] = ["aehnrs01", "bdfgpt24cikmu37", "jloqw58", "vxyz69BDFHKN"]
+const SWATCHES: Array[int] = [5, 3, 1, 27]
 const GRID: Vector2i = Vector2i(53, 20)
 const PITCH: Vector2 = Vector2(18, 22)
 const ORIGIN: Vector2 = Vector2(95, 98)
@@ -89,7 +91,7 @@ func key_pressed(event: InputEventKey) -> void:
 				_disconnect()
 		_:
 			if not event.echo:
-				_print_status(0xEC, "", _colors[0], 1.8)
+				_print_status(0xEC, "", _colors[Tier.RED], 1.8)
 				_bell.ring(Bell.Cue.ERROR)
 
 
@@ -126,7 +128,7 @@ func _build_field() -> void:
 	for index in total:
 		var cell: Vector2i = Vector2i(index % GRID.x, index / GRID.x)
 		var distance: float = cell.distance_squared_to(center)
-		if _tiers[index] == 0 and distance < nearest:
+		if _tiers[index] == Tier.RED and distance < nearest:
 			_cursor = cell
 			nearest = distance
 
@@ -139,7 +141,7 @@ func _move(direction: Vector2i) -> void:
 func _hit() -> void:
 	var index: int = _cursor.y * GRID.x + _cursor.x
 	if _health[index] == 0:
-		_print_status(0x00, "", _colors[0], 1.3)
+		_print_status(0x00, "", _colors[Tier.RED], 1.3)
 		_bell.ring(Bell.Cue.ERROR)
 		return
 
@@ -160,14 +162,14 @@ func _hit() -> void:
 
 
 func show_key_drop() -> void:
-	_print_status(0x04, "peek.key", _colors[3], 4.0)
+	_print_status(0x04, "peek.key", _colors[Tier.GREEN], 4.0)
 	_bell.ring(Bell.Cue.KEY)
 
 
 func _disconnect() -> void:
 	_leaving = true
 	_cursor_since = Time.get_ticks_msec()
-	_print_status(0xFF, "", _colors[2], 0.0)
+	_print_status(0xFF, "", _colors[Tier.YELLOW], 0.0)
 	await get_tree().create_timer(1.12).timeout
 	hide()
 	disconnected.emit()
@@ -193,7 +195,7 @@ func _draw() -> void:
 		return
 	draw_rect(Rect2(0, 0, 1152, 648), _bg)
 	var now: int = Time.get_ticks_msec()
-	_draw_mono("<<  44:05:06  ;;  #!%/|{~    00 FF 00", Vector2(95, 67), _colors[0])
+	_draw_mono("<<  44:05:06  ;;  #!%/|{~    00 FF 00", Vector2(95, 67), _colors[Tier.RED])
 	var address: String = "%04X:%02X" % [_cursor.y * GRID.x + _cursor.x, _health[_cursor.y * GRID.x + _cursor.x]]
 	_draw_mono(address, Vector2(968, 67), _trace.lightened(0.25))
 
