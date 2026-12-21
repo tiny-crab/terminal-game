@@ -1,0 +1,10 @@
+{
+	"nodes":[
+		{"id":"f40114e607610157","type":"file","file":"designs/mood/Pasted image 20261219120207.png","x":-260,"y":-240,"width":400,"height":225},
+		{"id":"5083867f7ea3cd18","type":"file","file":"designs/mood/Pasted image 20261219120331.png","x":-260,"y":20,"width":399,"height":250},
+		{"id":"b0fd6fec1f5fdb6f","type":"file","file":"designs/mood/Pasted image 20261219120342.png","x":160,"y":-240,"width":400,"height":300},
+		{"id":"bc204af5da4897c5","type":"file","file":"designs/mood/Pasted image 20261219120352.png","x":160,"y":80,"width":680,"height":290},
+		{"id":"d747efc9a227ebe9","type":"file","file":"designs/mood/Pasted image 20261219122515.png","x":-261,"y":300,"width":400,"height":300}
+	],
+	"edges":[]
+}

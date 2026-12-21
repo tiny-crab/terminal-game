@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://main.gd" id="1_main"]
+[ext_resource type="Script" path="res://sfx.gd" id="2_sfx"]
+[ext_resource type="Script" path="res://home.gd" id="3_home"]
+[ext_resource type="Script" path="res://centauri.gd" id="4_cent"]
+[ext_resource type="Script" path="res://term.gd" id="5_term"]
+[ext_resource type="FontFile" path="res://assets/fonts/home.ttf" id="6_hfont"]
+[ext_resource type="FontFile" path="res://assets/fonts/centauri.ttf" id="7_cfont"]
+[ext_resource type="Shader" path="res://shaders/crt.gdshader" id="8_crt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crt"]
+shader = ExtResource("8_crt")
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="Sfx" type="Node" parent="."]
+script = ExtResource("2_sfx")
+
+[node name="Home" type="Node2D" parent="."]
+script = ExtResource("3_home")
+
+[node name="Term" type="Node2D" parent="Home"]
+position = Vector2(64, 54)
+script = ExtResource("5_term")
+font = ExtResource("6_hfont")
+font_size = 24
+unit = 3
+cell = Vector2i(16, 30)
+cols = 56
+rows = 22
+
+[node name="Centauri" type="Node2D" parent="."]
+visible = false
+script = ExtResource("4_cent")
+
+[node name="Dump" type="Node2D" parent="Centauri"]
+position = Vector2(56, 44)
+script = ExtResource("5_term")
+font = ExtResource("7_cfont")
+font_size = 16
+unit = 2
+cell = Vector2i(12, 18)
+cols = 76
+rows = 37
+
+[node name="Msg" type="Node2D" parent="Centauri"]
+position = Vector2(56, 656)
+script = ExtResource("5_term")
+font = ExtResource("7_cfont")
+font_size = 16
+unit = 2
+cell = Vector2i(12, 18)
+cols = 76
+rows = 3
+
+[node name="CRT" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Screen" type="ColorRect" parent="CRT"]
+material = SubResource("ShaderMaterial_crt")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

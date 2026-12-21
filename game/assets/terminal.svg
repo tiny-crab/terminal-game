@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="1024" height="1024" shape-rendering="crispEdges">
+  <!-- Keycap silhouette and prompt from tile_0163, in the Home palette. -->
+  <path fill="#4b3d44" d="M4 2H28V4H30V28H28V30H4V28H2V4H4Z"/>
+  <path fill="#8caba1" d="M4 2H28V4H30V25H28V27H4V25H2V4H4Z"/>
+  <path fill="#140f12" d="M5 5H27V24H5Z"/>
+  <path fill="#d2c9a5" d="M8 9H11V11H13V13H15V16H13V18H11V20H8V17H10V15H12V14H10V12H8Z"/>
+  <path fill="#d1b187" d="M17 10H23V20H17Z"/>
+</svg>

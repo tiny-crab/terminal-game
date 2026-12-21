@@ -6,6 +6,8 @@ A keyboard-only game set inside a fictional operating system. Explore its files 
 
 Import `project.godot` in Godot 4.6 and press F5. The game starts at a terminal prompt.
 
+The web build is in [build/web](build/web). Serve that directory over HTTP and open `index.html`.
+
 ## Credits
 
 - Home uses Pixellari by ZaccharyDempseyP. Centauri uses DigitalDisco by jeti. Both fonts and palettes came with the design. Centauri's palette also supplies the waveform for the terminal bell.
